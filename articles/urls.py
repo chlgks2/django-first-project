@@ -1,0 +1,12 @@
+from django.urls import path
+from articles import views
+
+app_name = 'articles'
+
+urlpatterns = [
+    path('', views.index, name='index'),
+    path('new/', views.new, name='new'),
+    path('create/', views.create, name='create'),
+    path('<int:num>/', views.detail, name="go_detail"),
+    
+]

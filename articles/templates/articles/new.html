@@ -1,0 +1,17 @@
+{% extends "base.html" %} {% block title %}게시글 작성{% endblock title %} {%block content %}
+<h2>게시글 작성 페이지</h2>
+
+<form action="{% url 'articles:create' %}" method="POST">
+  {% csrf_token %}
+  <!--  ↑ POST 방식 쓸때 반드시 필요! 없으면 에러남 -->
+
+  <label>제목</label><br />
+  <input type="text" name="title" /><br /><br />
+
+  <label>내용</label><br />
+  <textarea name="content"></textarea><br /><br />
+
+  <button type="submit">작성 완료</button>
+</form>
+
+{% endblock content %}

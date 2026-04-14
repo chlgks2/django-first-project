@@ -1,0 +1,15 @@
+<!-- prettier-ignore -->
+
+{% extends "base.html" %}
+
+{% block title %}게시글 목록{% endblock title %}
+
+{% block content %}
+    <h2>전체 게시글 페이지</h2>
+    {% for number in numbers %}
+        <a href="{% url "articles:go_detail" number %}">{{number}}번 게시글</a><br>
+    {% endfor %}
+{% endblock content %}
+
+
+
